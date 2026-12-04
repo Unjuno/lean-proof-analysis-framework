@@ -12,7 +12,10 @@ from .corpus import import_corpus, import_source_report, open_corpus
 from .extraction import export_lean
 from .graph_analysis import analyze_dependencies, dependency_bottlenecks, dependency_overlap
 
-ANALYSIS_COMMANDS = frozenset({"export", "corpus", "graph", "overlap", "bottlenecks", "terms", "patterns", "term-compare"})
+from .toolset import list_analysis_tools, dependency_frontier, compare_source_editions
+from .api import load_report
+
+ANALYSIS_COMMANDS = frozenset({"export", "corpus", "graph", "overlap", "bottlenecks", "terms", "patterns", "term-compare", "tools", "frontier", "edition-diff"})
 
 
 def _json(parser: argparse.ArgumentParser) -> None:
@@ -111,7 +114,31 @@ def add_analysis_parsers(sub) -> None:
     compare.add_argument("right")
     _field(compare)
     _json(compare)
-    for parser in (graph, overlap, bottlenecks, terms, patterns, compare):
+    catalog = sub.add_parser("tools", help="Discover native analyses and external research resources")
+    catalog.add_argument("--category", default=None)
+    catalog.add_argument("--origin", choices=("all", "native", "external"), default="all")
+    catalog.add_argument("--query", default="")
+    _json(catalog)
+
+    frontier = sub.add_parser("frontier", help="Explore dependencies up to explicit accepted boundaries")
+    frontier.add_argument("database", type=Path)
+    frontier.add_argument("root")
+    frontier.add_argument("--accept", action="append", default=[])
+    _role(frontier)
+    frontier.add_argument("--evidence", choices=("lean_elaborated", "lexical_candidate"), default="lean_elaborated")
+    frontier.add_argument("--max-depth", type=int, default=20)
+    frontier.add_argument("--max-nodes", type=int, default=1000)
+    frontier.add_argument("--max-records", type=int, default=2000000)
+    frontier.add_argument("--limit", type=int, default=1000)
+    _json(frontier)
+
+    editions = sub.add_parser("edition-diff", help="Compare captured declarations in two source analysis reports")
+    editions.add_argument("left", type=Path)
+    editions.add_argument("right", type=Path)
+    editions.add_argument("--limit", type=int, default=100)
+    editions.add_argument("--max-declarations", type=int, default=100000)
+    _json(editions)
+    for parser in (graph, overlap, bottlenecks, terms, patterns, compare, frontier):
         _selection(parser)
 
 
@@ -133,6 +160,10 @@ def run_analysis_command(args: argparse.Namespace) -> dict:
     """Dispatch a parsed scientific-analysis command and close the corpus handle."""
     if args.command not in ANALYSIS_COMMANDS:
         raise ValueError(f"Unknown scientific-analysis command: {args.command}")
+    if args.command == "tools":
+        return list_analysis_tools(category=args.category, origin=args.origin, query=args.query)
+    if args.command == "edition-diff":
+        return compare_source_editions(load_report(args.left), load_report(args.right), limit=args.limit, max_declarations=args.max_declarations)
     if args.command == "export":
         runner = (str(args.lean.expanduser().resolve()),) if args.lean else ("lake", "env", "lean")
         return export_lean(args.project, args.out, modules=args.module, prefixes=args.prefix,
@@ -150,6 +181,8 @@ def run_analysis_command(args: argparse.Namespace) -> dict:
                                   getattr(args, "prefix", None))
         selected = corpus.select(kinds=kinds, modules=modules, name_prefix=prefix) \
             if kinds is not None or modules is not None or prefix is not None else corpus
+        if args.command == "frontier":
+            return dependency_frontier(selected, args.root, accepted=args.accept, role=args.role, evidence=args.evidence, max_depth=args.max_depth, max_nodes=args.max_nodes, max_records=args.max_records, limit=args.limit)
         if args.command == "graph":
             return analyze_dependencies(selected, role=args.role, roots=args.root, top_k=args.top_k)
         if args.command == "overlap":

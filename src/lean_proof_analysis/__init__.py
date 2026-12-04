@@ -15,6 +15,8 @@ from .term_analysis import (
     TermAnalysisError, compare_term_structure, find_repeated_subterms, profile_terms,
 )
 
+from .toolset import list_analysis_tools, dependency_frontier, compare_source_editions
+
 __all__ = [
     "analyze_project", "load_report", "ReadingError", "list_declarations",
     "get_declaration", "compare_declarations", "dependency_slice", "find_similar",
@@ -22,5 +24,6 @@ __all__ = [
     "ExportError", "export_lean",
     "analyze_dependencies", "dependency_bottlenecks", "dependency_overlap",
     "TermAnalysisError", "compare_term_structure", "find_repeated_subterms", "profile_terms",
+    "list_analysis_tools", "dependency_frontier", "compare_source_editions",
 ]
-__version__ = "0.3.0"
+__version__ = "0.4.0"

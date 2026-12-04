@@ -4,7 +4,7 @@
 
 **日本語:** 大量のLean形式的証明を分析対象として、依存関係、証明項の構造、反復する部分構造を測定・比較するフレームワークです。人間の読解・探索支援はその応用の一つです。公開リーマン予想形式化を初期のケーススタディとし、他のLeanプロジェクトにも同じ分析を適用できる設計を目指します。
 
-> **Status: experimental scientific analysis toolkit (v0.3).** Includes actual Lean expression export, a SQLite corpus store, and six graph/term analyses through one Python/CLI interface. The separate source-reading tools remain available. The semantic exporter has been tested with **Lean 4.33.1**; compatibility with other versions is unestablished.
+> **Status: experimental scientific analysis toolkit (v0.4).** Includes actual Lean expression export, a SQLite corpus store, six foundational graph/term analyses, dependency-frontier and source-edition comparison, and a curated tool catalog through one Python/CLI interface. The separate source-reading tools remain available. The semantic exporter has been tested with **Lean 4.33.1**; compatibility with other versions is unestablished.
 
 ## What can be analyzed
 
@@ -20,6 +20,18 @@
 These operations measure the supplied corpus. Reference overlap does not establish theorem equivalence; graph dominance does not establish mathematical necessity; recurring syntax does not by itself identify a mathematical method. Proof correctness, novelty, and measured reductions in human review time are not claimed.
 
 The library also provides `export_lean`, `import_corpus`, `open_corpus`, and `ProofCorpus.select`. Source-level `analyze_project` and the five reading operations are a supported subset, documented below. A hosted MCP service is not included.
+
+## Research toolset and edition comparison (v0.4)
+
+Discover native operations and external resources with `lpaf tools --json`. See [survey and toolset](docs/TOOLSET.md) for provenance, integration status, and examples. External resources are references, not automatically installed plugins.
+
+```sh
+lpaf tools --origin external --category graph --json
+lpaf frontier work/corpus.sqlite MyProject.main --accept MyProject.known_lemma --role value --json
+lpaf edition-diff work/original/analysis.json work/compact/analysis.json --json
+```
+
+Run `python examples/riemann/compare_editions.py --out work/rh-edition-compare` for an opt-in, hash-pinned source-only comparison of the three RH editions (two entry files each, no Lean execution). Native extraction on Lean 4.35.0 and large-scale comparison have not yet been validated.
 
 ## Quickstart: analyze actual Lean expressions
 

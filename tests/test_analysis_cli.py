@@ -108,6 +108,29 @@ class AnalysisCLITest(unittest.TestCase):
         compared = run_analysis_command(parse(["term-compare", str(self.db), "first", "second"]))
         self.assertEqual(compared["data"]["relation"], "unavailable")
 
+    def test_frontier_and_discovery_match_library(self):
+        from lean_proof_analysis import dependency_frontier, list_analysis_tools
+        self.import_fixture()
+        self.assertEqual(run_analysis_command(parse(["tools", "--origin", "external"])),
+                         list_analysis_tools(origin="external"))
+        with open_corpus(self.db) as corpus:
+            self.assertEqual(run_analysis_command(parse(["frontier", str(self.db), "Root", "--accept", "A", "--role", "value"])),
+                             dependency_frontier(corpus, "Root", accepted=["A"], role="value"))
+
+    def test_edition_diff_matches_library_on_source_reports(self):
+        from lean_proof_analysis import compare_source_editions
+        reports = []
+        for label, body in [("left", "True.intro"), ("right", "by trivial")]:
+            src = self.root / label
+            src.mkdir()
+            (src / "Demo.lean").write_text("theorem t : True := " + body + "\n", encoding="utf-8")
+            out = self.root / (label + "-report")
+            reports.append(analyze_project(src, out, repository="example/demo", commit="a" * 40))
+        args = ["edition-diff", str(self.root / "left-report" / "analysis.json"), str(self.root / "right-report" / "analysis.json")]
+        result = run_analysis_command(parse(args))
+        self.assertEqual(result, compare_source_editions(*reports))
+        self.assertEqual(result["data"]["counts"], {"changed_captured_text": 1})
+
     def test_invalid_graph_limits_remain_an_error(self):
         self.import_fixture()
         with self.assertRaises(ValueError):

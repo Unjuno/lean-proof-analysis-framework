@@ -59,3 +59,14 @@ These checkmarks describe implementations, not universal compatibility, mathemat
 5. Replicate on an unrelated project before making a general claim. Evaluate human or model performance separately from structural measurements.
 
 The framework currently supports these experiments; their scientific conclusions and practical benefits still require evidence.
+
+## Delivered v0.4: research toolset and comparison
+
+- [x] Searchable catalog of native operations and external projects, with explicit integration status.
+- [x] Bounded dependency frontier with user-selected stop declarations and baseline comparison.
+- [x] Source-edition comparison by unique exact declaration names and independent statement/body equality.
+- [x] Opt-in pinned three-edition RH entrypoint comparison example (source-only).
+- [ ] Run the network example against the public upstream and validate full native export on the shorter edition's Lean 4.35.0.
+- [ ] Implement literature concordance and external export adapters, with tests before use.
+
+See [toolset survey and usage](TOOLSET.md).
