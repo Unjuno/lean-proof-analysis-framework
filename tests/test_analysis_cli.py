@@ -196,7 +196,8 @@ class AnalysisCLITest(unittest.TestCase):
 
     def test_all_expected_commands_are_registered(self):
         self.assertEqual(ANALYSIS_COMMANDS,
-                         {"export", "corpus", "graph", "overlap", "bottlenecks", "terms", "patterns", "term-compare"})
+                         {"export", "corpus", "graph", "overlap", "bottlenecks", "terms", "patterns", "term-compare",
+                          "tools", "frontier", "edition-diff"})
 
     def test_export_dispatch_preserves_selection_and_explicit_runner(self):
         binary = self.root / "toolchain" / "lean"
