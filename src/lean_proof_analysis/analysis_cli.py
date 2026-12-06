@@ -14,8 +14,9 @@ from .graph_analysis import analyze_dependencies, dependency_bottlenecks, depend
 
 from .toolset import list_analysis_tools, dependency_frontier, compare_source_editions
 from .api import load_report
+from .edition_analysis import compare_edition_structure
 
-ANALYSIS_COMMANDS = frozenset({"export", "corpus", "graph", "overlap", "bottlenecks", "terms", "patterns", "term-compare", "tools", "frontier", "edition-diff"})
+ANALYSIS_COMMANDS = frozenset({"export", "corpus", "graph", "overlap", "bottlenecks", "terms", "patterns", "term-compare", "tools", "frontier", "edition-diff", "edition-structure"})
 
 
 def _json(parser: argparse.ArgumentParser) -> None:
@@ -138,6 +139,14 @@ def add_analysis_parsers(sub) -> None:
     editions.add_argument("--limit", type=int, default=100)
     editions.add_argument("--max-declarations", type=int, default=100000)
     _json(editions)
+
+    structure = sub.add_parser("edition-structure", help="Measure source inventory changes and cross-name exact-capture candidates")
+    structure.add_argument("left", type=Path)
+    structure.add_argument("right", type=Path)
+    structure.add_argument("--limit", type=int, default=50)
+    structure.add_argument("--max-declarations", type=int, default=100000)
+    structure.add_argument("--group-depth", type=int, default=2)
+    _json(structure)
     for parser in (graph, overlap, bottlenecks, terms, patterns, compare, frontier):
         _selection(parser)
 
@@ -162,6 +171,8 @@ def run_analysis_command(args: argparse.Namespace) -> dict:
         raise ValueError(f"Unknown scientific-analysis command: {args.command}")
     if args.command == "tools":
         return list_analysis_tools(category=args.category, origin=args.origin, query=args.query)
+    if args.command == "edition-structure":
+        return compare_edition_structure(load_report(args.left), load_report(args.right), limit=args.limit, max_declarations=args.max_declarations, group_depth=args.group_depth)
     if args.command == "edition-diff":
         return compare_source_editions(load_report(args.left), load_report(args.right), limit=args.limit, max_declarations=args.max_declarations)
     if args.command == "export":

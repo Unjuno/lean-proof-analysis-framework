@@ -45,6 +45,7 @@ _NATIVE = (
     ('similar', 'find_similar', 'retrieval', 'Retrieve stored similarity candidates.'),
     ('frontier', 'dependency_frontier', 'graph', 'Explore a recorded reference graph to explicit accepted boundaries.'),
     ('edition-diff', 'compare_source_editions', 'comparison', 'Compare exact captured statements and bodies across source reports.'),
+    ('edition-structure', 'compare_edition_structure', 'comparison', 'Measure two source inventories, paired captures, and cross-name correspondence candidates.'),
     ('tools', 'list_analysis_tools', 'discovery', 'Discover native operations and external resources.'),
 )
 

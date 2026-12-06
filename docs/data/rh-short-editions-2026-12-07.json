@@ -1,0 +1,369 @@
+{
+  "schema": "lpaf-experiment-summary-v0.1",
+  "date": "2026-12-07",
+  "source": {
+    "repository": "lsernau/grh-lean",
+    "revision": "72fead102f663d5c7a407964a13dc0cf9d977207",
+    "scope": [
+      "grh/src",
+      "grh-compact/src"
+    ],
+    "manifest_sha256": {
+      "readable": "c0b3b364115acb6f3f83ea9b19b00e41e392adaec43a4a97745ea822e76cfe3f",
+      "compact": "36e4affd870abab60ff13b2b9928d3a394aaec8cffcfe46fa94affe32d87ed7d"
+    }
+  },
+  "environment": {
+    "os": "Linux x86-64",
+    "cpu": "AMD EPYC 9254",
+    "logical_cpus": 4,
+    "python": "3.12.3",
+    "clock": "not measured",
+    "max_pairs": 0,
+    "repetitions": 1,
+    "batch": "one edition at a time"
+  },
+  "run": {
+    "readable": {
+      "wall_seconds": 39.20627684000647,
+      "files": 803,
+      "lines": 477124,
+      "declarations": 23715,
+      "candidate_links": 257443,
+      "manifest_complete": true,
+      "source_hashes_checked": true
+    },
+    "compact": {
+      "wall_seconds": 10.143869960011216,
+      "files": 794,
+      "lines": 112827,
+      "declarations": 9843,
+      "candidate_links": 83933,
+      "manifest_complete": true,
+      "source_hashes_checked": true
+    },
+    "comparison": {
+      "wall_seconds": 3.5097636000136845,
+      "name_counts": {
+        "ambiguous_names": 156,
+        "left_only_unique_names": 22484,
+        "right_only_unique_names": 8393,
+        "shared_unique_names": 1120
+      }
+    }
+  },
+  "comparison": {
+    "left_inventory": {
+      "files": 803,
+      "declarations": 23715,
+      "kinds": {
+        "abbrev": 1041,
+        "class": 85,
+        "def": 3315,
+        "inductive": 9,
+        "instance": 748,
+        "lemma": 16584,
+        "structure": 395,
+        "theorem": 1538
+      },
+      "source_lines": 477124,
+      "source_bytes": 30050271,
+      "statement": {
+        "captured_characters": 4588148,
+        "complete_fields": 23715,
+        "fields": 23715
+      },
+      "body": {
+        "captured_characters": 14375335,
+        "complete_fields": 23715,
+        "fields": 23715
+      }
+    },
+    "right_inventory": {
+      "files": 794,
+      "declarations": 9843,
+      "kinds": {
+        "abbrev": 744,
+        "class": 82,
+        "def": 1966,
+        "inductive": 2,
+        "instance": 683,
+        "lemma": 6194,
+        "structure": 158,
+        "theorem": 14
+      },
+      "source_lines": 112827,
+      "source_bytes": 7420187,
+      "statement": {
+        "captured_characters": 954551,
+        "complete_fields": 9843,
+        "fields": 9843
+      },
+      "body": {
+        "captured_characters": 3862656,
+        "complete_fields": 9843,
+        "fields": 9843
+      }
+    },
+    "right_minus_left": {
+      "files": -9,
+      "declarations": -13872,
+      "source_lines": -364297,
+      "source_bytes": -22630084
+    },
+    "file_comparison_by_relative_path": {
+      "changed_sha256": 73,
+      "left_only_in_sample": 729,
+      "right_only_in_sample": 720,
+      "same_sha256": 1
+    },
+    "name_counts": {
+      "ambiguous_names": 156,
+      "left_only_unique_names": 22484,
+      "right_only_unique_names": 8393,
+      "shared_unique_names": 1120
+    },
+    "same_name_field_counts": {
+      "body_changed": 1035,
+      "body_equal": 85,
+      "kind_changed": 86,
+      "kind_equal": 1034,
+      "statement_changed": 1026,
+      "statement_equal": 94
+    },
+    "same_name_character_counts": {
+      "body_compared_pairs": 1120,
+      "body_left_characters": 778593,
+      "body_longer": 125,
+      "body_right_characters": 359100,
+      "body_same_length": 88,
+      "body_shorter": 907,
+      "statement_compared_pairs": 1120,
+      "statement_left_characters": 153147,
+      "statement_longer": 71,
+      "statement_right_characters": 101084,
+      "statement_same_length": 96,
+      "statement_shorter": 953
+    },
+    "directory_groups": [
+      {
+        "directory": "Lib",
+        "left": {
+          "files": 495,
+          "declarations": 14577,
+          "kinds": {
+            "abbrev": 661,
+            "class": 77,
+            "def": 2000,
+            "inductive": 4,
+            "instance": 597,
+            "lemma": 10072,
+            "structure": 230,
+            "theorem": 936
+          },
+          "source_lines": 285088,
+          "source_bytes": 17632200,
+          "statement": {
+            "captured_characters": 2561841,
+            "complete_fields": 14577,
+            "fields": 14577
+          },
+          "body": {
+            "captured_characters": 8828423,
+            "complete_fields": 14577,
+            "fields": 14577
+          }
+        },
+        "right": {
+          "files": 573,
+          "declarations": 7349,
+          "kinds": {
+            "abbrev": 521,
+            "class": 73,
+            "def": 1375,
+            "inductive": 2,
+            "instance": 556,
+            "lemma": 4714,
+            "structure": 102,
+            "theorem": 6
+          },
+          "source_lines": 77850,
+          "source_bytes": 5025654,
+          "statement": {
+            "captured_characters": 668467,
+            "complete_fields": 7349,
+            "fields": 7349
+          },
+          "body": {
+            "captured_characters": 2513529,
+            "complete_fields": 7349,
+            "fields": 7349
+          }
+        },
+        "source_line_delta": -207238,
+        "declaration_delta": -7228
+      },
+      {
+        "directory": "New",
+        "left": {
+          "files": 306,
+          "declarations": 9129,
+          "kinds": {
+            "abbrev": 380,
+            "class": 8,
+            "def": 1311,
+            "inductive": 5,
+            "instance": 151,
+            "lemma": 6512,
+            "structure": 165,
+            "theorem": 597
+          },
+          "source_lines": 191998,
+          "source_bytes": 12416147,
+          "statement": {
+            "captured_characters": 2026150,
+            "complete_fields": 9129,
+            "fields": 9129
+          },
+          "body": {
+            "captured_characters": 5546288,
+            "complete_fields": 9129,
+            "fields": 9129
+          }
+        },
+        "right": {
+          "files": 219,
+          "declarations": 2485,
+          "kinds": {
+            "abbrev": 223,
+            "class": 9,
+            "def": 587,
+            "instance": 127,
+            "lemma": 1480,
+            "structure": 56,
+            "theorem": 3
+          },
+          "source_lines": 34948,
+          "source_bytes": 2393231,
+          "statement": {
+            "captured_characters": 285927,
+            "complete_fields": 2485,
+            "fields": 2485
+          },
+          "body": {
+            "captured_characters": 1348503,
+            "complete_fields": 2485,
+            "fields": 2485
+          }
+        },
+        "source_line_delta": -157050,
+        "declaration_delta": -6644
+      },
+      {
+        "directory": "(root)",
+        "left": {
+          "files": 2,
+          "declarations": 9,
+          "kinds": {
+            "def": 4,
+            "theorem": 5
+          },
+          "source_lines": 38,
+          "source_bytes": 1924,
+          "statement": {
+            "captured_characters": 157,
+            "complete_fields": 9,
+            "fields": 9
+          },
+          "body": {
+            "captured_characters": 624,
+            "complete_fields": 9,
+            "fields": 9
+          }
+        },
+        "right": {
+          "files": 2,
+          "declarations": 9,
+          "kinds": {
+            "def": 4,
+            "theorem": 5
+          },
+          "source_lines": 29,
+          "source_bytes": 1302,
+          "statement": {
+            "captured_characters": 157,
+            "complete_fields": 9,
+            "fields": 9
+          },
+          "body": {
+            "captured_characters": 624,
+            "complete_fields": 9,
+            "fields": 9
+          }
+        },
+        "source_line_delta": -9,
+        "declaration_delta": 0
+      }
+    ]
+  },
+  "cross_name_candidates": {
+    "cross_name_full_capture_candidates": {
+      "policy": "exact kind, nonempty captured statement and nonempty captured body",
+      "left_eligible": 21948,
+      "right_eligible": 7232,
+      "groups_total": 114,
+      "one_to_one_candidate_groups": 114,
+      "ambiguous_groups": 0,
+      "left_members_matched": 114,
+      "right_members_matched": 114,
+      "groups_truncated": true,
+      "interpretation": "Candidate correspondence only; not evidence of a rename, theorem equivalence or unchanged context."
+    },
+    "cross_name_statement_candidates": {
+      "policy": "exact nonempty captured statement, theorem/lemma only",
+      "left_eligible": 17308,
+      "right_eligible": 5394,
+      "groups_total": 272,
+      "one_to_one_candidate_groups": 272,
+      "ambiguous_groups": 0,
+      "left_members_matched": 272,
+      "right_members_matched": 272,
+      "groups_truncated": true,
+      "interpretation": "Candidate correspondence only; not evidence of a rename, theorem equivalence or unchanged context."
+    }
+  },
+  "frontier": {
+    "root": "riemannHypothesis",
+    "accepted": [
+      "New.grh"
+    ],
+    "evidence": "lexical_candidate",
+    "role": "value",
+    "limits": {
+      "max_depth": 100,
+      "max_nodes": 10000,
+      "limit": 30
+    },
+    "baseline_visited_nodes": 8030,
+    "visited_nodes": 3,
+    "observed_difference_count": 8027,
+    "observed_difference_exact_within_recorded_graph": true,
+    "reached_accepted_count": 1,
+    "boundary_counts": {},
+    "baseline_boundary_counts": {},
+    "traversal_bound_reached": false,
+    "baseline_bound_reached": false,
+    "reached_names": [
+      "riemannHypothesis",
+      "New.grh",
+      "New.zeta_zeros_on_line"
+    ]
+  },
+  "not_proof_check": true,
+  "limits": [
+    "source-only heuristic declaration captures and lexical references; not Lean-elaborated proof terms",
+    "full src trees of two short editions, not the full original archive",
+    "no external tool execution, no Lean build, no theorem equivalence or rename inference",
+    "single exploratory time observation; no human comprehension evaluation"
+  ]
+}

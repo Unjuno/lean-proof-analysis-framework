@@ -20,7 +20,7 @@ from pathlib import Path
 import re
 import sys
 
-DECL = re.compile(r"(?m)^[ \t]*(?:(?:private|protected|noncomputable|unsafe|partial|local|scoped)\s+)*(theorem|lemma|def|abbrev|axiom|opaque|instance|example|structure|inductive|class)\s+([\w₀-₉'.!?]+)?")
+DECL = re.compile(r"(?m)^[ \t]*(?:(?:private|protected|noncomputable|unsafe|partial|local|scoped)\s+)*(theorem|lemma|def|abbrev|axiom|opaque|instance|example|structure|inductive|class)\s+([\w₀-₉'!?]+(?:\.[\w₀-₉'!?]+)*)?")
 SCOPE = re.compile(r"(?m)^[ \t]*(namespace|section|end)\b(?:[ \t]+([^\s]+))?")
 IMPORT = re.compile(r"(?m)^import[ \t]+([^\n]+)")
 IDENT = re.compile(r"[\w₀-₉]+(?:\.[\w₀-₉]+)*", re.UNICODE)
@@ -286,6 +286,8 @@ def comparison_text(d: D) -> str:
 
 def similarities(ds: list[D], max_pairs:int=100_000, min_score:float=.78):
     """TF-IDF cosine and exact syntactic fingerprints (no semantic equivalence)."""
+    if max_pairs == 0:
+        return [], {"potential_pairs_examined": 0, "pair_cap": 0, "cap_reached": True}
     vocab=[]
     df=Counter()
     for d in ds:

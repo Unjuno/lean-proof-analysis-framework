@@ -66,7 +66,18 @@ The framework currently supports these experiments; their scientific conclusions
 - [x] Bounded dependency frontier with user-selected stop declarations and baseline comparison.
 - [x] Source-edition comparison by unique exact declaration names and independent statement/body equality.
 - [x] Opt-in pinned three-edition RH entrypoint comparison example (source-only).
-- [ ] Run the network example against the public upstream and validate full native export on the shorter edition's Lean 4.35.0.
+- [x] Run the network example against public upstream (2026-12-07).
+- [x] Compare both complete short src trees with Git-blob verification and document the observed structure.
+- [ ] Validate native export on the shorter edition's Lean 4.35.0 in a prepared environment.
 - [ ] Implement literature concordance and external export adapters, with tests before use.
 
 See [toolset survey and usage](TOOLSET.md).
+
+## Delivered v0.5: source-edition structure
+
+- [x] Directory/file inventory, same-name capture lengths, exact cross-name correspondence candidates.
+- [x] Prepared-checkout reproducibility driver, bounded comparisons, explicit missing-data and ambiguity handling.
+- [x] Regression fixes for universe-parameter names and manifest argument type.
+- [x] Run the dependency-frontier operation on the compact source candidate graph.
+
+See [experiment and limitations](EDITION_ANALYSIS.md).

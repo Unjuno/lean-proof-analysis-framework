@@ -19,6 +19,26 @@ class AtlasTest(unittest.TestCase):
         self.assertIn('theorem x',m)
         self.assertEqual(s.count('\n'),m.count('\n'))
 
+    def test_universe_parameters_do_not_become_trailing_name_dots(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "Universes.lean"
+            path.write_text("abbrev PrincipalCompletion.{u} (R : Type u) := R\n"
+                            "lemma Lift.AdicBasis.{v} : True := True.intro\n",
+                            encoding="utf-8")
+            ds, _, _ = scan_file(path, root, "https://example.org")
+            self.assertEqual([d.name for d in ds], ["PrincipalCompletion", "Lift.AdicBasis"])
+            self.assertEqual([d.short_name for d in ds], ["PrincipalCompletion", "AdicBasis"])
+            self.assertTrue(ds[0].statement.startswith(".{u}"))
+            self.assertTrue(ds[1].statement.startswith(".{v}"))
+
+    def test_zero_similarity_pair_budget_skips_feature_construction(self):
+        from unittest.mock import patch
+        from lean_proof_analysis.source_atlas import similarities
+        with patch("lean_proof_analysis.source_atlas.similarity_terms", side_effect=AssertionError("unnecessary tokenization")):
+            self.assertEqual(similarities([object()], max_pairs=0),
+                             ([], {"potential_pairs_examined": 0, "pair_cap": 0, "cap_reached": True}))
+
     def test_git_blob_hash_known(self):
         self.assertEqual(git_blob_sha(b'hello\n'),'ce013625030ba8dba906f756967f9e9ca394464a')
 

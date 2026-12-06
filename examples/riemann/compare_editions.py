@@ -17,10 +17,10 @@ EDITIONS = {
     'compact': ('lsernau/grh-lean','72fead102f663d5c7a407964a13dc0cf9d977207','grh-compact',{'src/Main.lean':'a5d8389131c985a0b54ce5b0e778ee5c8126a997','src/Statements.lean':'1cd1bce93344065936b2b392b23306254e0785ef'}),
 }
 
-def main():
+def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,required=True,help='New output directory (not overwritten)')
-    args=parser.parse_args()
+    args=parser.parse_args(argv)
     args.out.mkdir(parents=True,exist_ok=False)
     reports={}
     for label,(repo,rev,prefix,manifest) in EDITIONS.items():
@@ -32,7 +32,9 @@ def main():
             if len(raw)>1_000_000 or hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()!=sha:
                 raise ValueError(f'Unexpected source bytes: {url}')
             path=root/rel;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
-        reports[label]=analyze_project(root,args.out/label/'analysis',repository=repo,commit=rev,source_prefix=prefix,expected_blobs=manifest)
+        manifest_path=args.out/label/'expected_blobs.json'
+        manifest_path.write_text(json.dumps(manifest,sort_keys=True,indent=2)+'\n',encoding='utf-8')
+        reports[label]=analyze_project(root,args.out/label/'analysis',repository=repo,commit=rev,source_prefix=prefix,expected_blobs=manifest_path)
     for left,right in [('original','readable'),('original','compact'),('readable','compact')]:
         result=compare_source_editions(reports[left],reports[right]);out=args.out/f'{left}-vs-{right}.json';out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         print(left,right,result['data']['counts'])

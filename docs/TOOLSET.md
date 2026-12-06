@@ -52,6 +52,10 @@ python examples/riemann/compare_editions.py --out work/rh-edition-compare
 
 Python: `compare_source_editions(left_report, right_report)`. Unique exact full names are paired; duplicates are marked ambiguous, and missing names mean only absent from the supplied sample. Statement and body captures are compared independently. No equivalence, semantic similarity, rename mapping or proof preservation is inferred. Unknown/truncated input is not an equality result. The function returns total per-status counts and a bounded, deterministic row list with source anchors. Each ambiguous row lists at most ten candidate identities per side and total counts. `max_declarations` bounds the inventory of each input; reports are already in memory. The RH example downloads and hash-checks only Main and Statements in the original, readable, and compact versions. Run it only when you intend to use network access. The shortened source requires Lean 4.35.0; LPAF's native exporter was tested with 4.33.1, so compatibility is not assumed. The example is source-only.
 
+## v0.5 source-edition structure
+
+Run the new `edition-structure` operation to measure file/directory inventories, same-name capture changes, and exact cross-name candidate groups. Both complete short source trees were analyzed in a pinned checkout. See [usage, measured data and limitations](EDITION_ANALYSIS.md). The native exporter has not been run on these short projects.
+
 ## Next integration priorities
 
 1. Concordance: import annotations linking source declarations, theorem labels, literature citations and human explanations, with typed evidence and provenance.
